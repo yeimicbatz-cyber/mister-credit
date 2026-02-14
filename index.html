@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISTER CREDIT | Créditos Inteligentes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#f4f7fb;
+color:#333;
+}
+
+/* HERO SECTION */
+
+.hero{
+height:100vh;
+background:linear-gradient(rgba(10,31,68,0.7),rgba(10,31,68,0.7)),
+url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
+animation:fadeIn 1.5s ease;
+}
+
+.hero-content{
+max-width:800px;
+}
+
+.hero h1{
+font-size:55px;
+font-weight:700;
+letter-spacing:3px;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+opacity:.95;
+}
+
+.hero button{
+margin-top:30px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(135deg,#00c853,#00e676);
+color:white;
+font-weight:600;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+.hero button:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 30px rgba(0,200,83,.4);
+}
+
+/* CONTENIDO */
+
+.section{
+max-width:1100px;
+margin:80px auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.1);
+margin-bottom:40px;
+transform:translateY(40px);
+opacity:0;
+animation:fadeUp 1s forwards;
+}
+
+.card:nth-child(2){
+animation-delay:.3s;
+}
+
+h2{
+color:#0a1f44;
+margin-bottom:20px;
+}
+
+/* INPUTS */
+
+input, select{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border-radius:12px;
+border:1px solid #ddd;
+font-size:15px;
+transition:.3s;
+}
+
+input:focus, select:focus{
+border-color:#0a1f44;
+box-shadow:0 0 15px rgba(10,31,68,.2);
+outline:none;
+}
+
+/* BOTÓN */
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(135deg,#0a1f44,#163b8f);
+color:white;
+font-weight:600;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-3px);
+box-shadow:0 15px 30px rgba(10,31,68,.3);
+}
+
+.resultado{
+margin-top:15px;
+font-size:18px;
+font-weight:600;
+color:#0a1f44;
+opacity:0;
+transition:.4s;
+}
+
+/* FOOTER */
+
+footer{
+background:#0a1f44;
+color:white;
+text-align:center;
+padding:30px;
+margin-top:50px;
+}
+
+/* ANIMACIONES */
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes fadeUp{
+to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+<div class="hero-content">
+<h1>MISTER CREDIT</h1>
+<p>Apoyamos tus proyectos con responsabilidad y compromiso.</p>
+<button onclick="scrollToContent()">Solicita tu Crédito</button>
+</div>
+</section>
+
+<!-- CONTENIDO -->
+
+<div class="section" id="contenido">
+
+<div class="card">
+<h2>Simulador de Cuota</h2>
+
+<input type="number" id="monto" placeholder="Ingrese el monto en quetzales (Q)">
+<select id="plazo">
+<option value="12">12 meses</option>
+<option value="24">24 meses</option>
+<option value="36">36 meses</option>
+<option value="48">48 meses</option>
+</select>
+
+<button onclick="calcularCuota()">Calcular Cuota</button>
+<div class="resultado" id="resultado"></div>
+</div>
+
+<div class="card">
+<h2>Solicita tu Crédito</h2>
+
+<input type="text" id="nombre" placeholder="Nombre">
+<input type="text" id="apellido" placeholder="Apellidos">
+<input type="text" id="dpi" placeholder="DPI (mínimo 13 dígitos)">
+
+<select id="producto">
+<option value="">Seleccione un producto</option>
+<option value="Motocicleta YAMAHA">Motocicleta YAMAHA</option>
+<option value="Motocicleta AVANTI">Motocicleta AVANTI</option>
+<option value="Maquinaria Pesada HYUNDAI">Maquinaria Pesada HYUNDAI</option>
+<option value="Maquinaria Pesada NEW HOLLAND">Maquinaria Pesada NEW HOLLAND</option>
+<option value="Maquinaria Agrícola MASSEY FERGUSON">Maquinaria Agrícola MASSEY FERGUSON</option>
+<option value="Drones">Drones</option>
+<option value="Auto DFSK">Auto DFSK</option>
+<option value="Auto ISUZU">Auto ISUZU</option>
+</select>
+
+<button onclick="enviarWhatsApp()">Enviar Solicitud</button>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 MISTER CREDIT | Créditos Inteligentes
+</footer>
+
+<script>
+
+/* SCROLL SUAVE */
+
+function scrollToContent(){
+document.getElementById("contenido").scrollIntoView({behavior:"smooth"});
+}
+
+/* VALIDACIÓN DPI SOLO NÚMEROS */
+
+document.getElementById("dpi").addEventListener("input", function(){
+this.value=this.value.replace(/[^0-9]/g,'');
+});
+
+/* SIMULADOR */
+
+function calcularCuota(){
+let monto=parseFloat(document.getElementById("monto").value);
+let plazo=parseInt(document.getElementById("plazo").value);
+
+if(isNaN(monto)||monto<=0){
+alert("Ingrese monto válido");
+return;
+}
+
+let tasa=0.20;
+let cuota=(monto+(monto*tasa))/plazo;
+
+let resultado=document.getElementById("resultado");
+resultado.style.opacity=1;
+resultado.innerHTML="Cuota aproximada mensual: Q "+cuota.toFixed(2);
+}
+
+/* ROTACIÓN MOTOS */
+
+function obtenerNumeroMoto(){
+let ultimo=localStorage.getItem("ultimoMoto");
+
+if(ultimo==="1"){
+localStorage.setItem("ultimoMoto","2");
+return "50255627336";
+}else{
+localStorage.setItem("ultimoMoto","1");
+return "50235699304";
+}
+}
+
+/* ENVÍO WHATSAPP */
+
+function enviarWhatsApp(){
+
+let nombre=document.getElementById("nombre").value.trim();
+let apellido=document.getElementById("apellido").value.trim();
+let dpi=document.getElementById("dpi").value.trim();
+let producto=document.getElementById("producto").value;
+
+if(nombre===""||apellido===""||dpi===""||producto===""){
+alert("Complete todos los campos");
+return;
+}
+
+if(dpi.length<13){
+alert("El DPI debe tener mínimo 13 dígitos");
+return;
+}
+
+let mensaje="Buen día, Mi nombre es "+nombre+" "+apellido+
+" y estoy interesado/a en un crédito para "+producto+
+". Agradecería información sobre los requisitos y pasos a seguir. Comparto mi número de DPI "+dpi+
+" para continuar con el proceso. Quedo atento/a a su respuesta.";
+
+let numero=producto.includes("Motocicleta")?
+obtenerNumeroMoto():
+"50244774535";
+
+window.open("https://wa.me/"+numero+"?text="+encodeURIComponent(mensaje),'_blank');
+
+}
+
+</script>
+
+</body>
+</html>
